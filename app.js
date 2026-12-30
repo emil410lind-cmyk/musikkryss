@@ -2,14 +2,16 @@
 const $=i=>document.getElementById(i),KEY='musikkryss1',norm=s=>s.toLowerCase().replace(/ø/g,'o').replace(/æ/g,'a').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’´`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 // el('b',{className:'x'},'text',barn…): allt innehåll blir text, aldrig kod
 const el=(t,p={},...b)=>{const e=document.createElement(t);for(const k in p)k.includes('-')?e.setAttribute(k,p[k]):e[k]=p[k];e.append(...b.filter(x=>x!=null&&x!==false));return e};
-const EX=[['Waterloo','ABBA','Medlem i bandet: Agnetha ___','Fältskog'],['The Final Countdown','Europe','Fyll i titeln: ”The Final ___”','Countdown'],['Wake Me Up','Avicii','Vad heter artisten egentligen i efternamn?','Bergling'],['Take On Me','a-ha','Vilket land kommer bandet från?','Norge'],['Everlong','Foo Fighters','I vilket annat band har Dave Grohl varit med?','Nirvana'],['Bohemian Rhapsody','Queen','Medlem som var med och skrev låten: Freddie ___','Mercury'],['Tattoo','Loreen','Vem framför låten?','Loreen'],['Jolene','Dolly Parton','Vad heter artisten i efternamn?','Parton'],['Sommartider','Gyllene Tider','I vilken stad bildades bandet?','Halmstad'],['Nothing Else Matters','Metallica','Vilket band hör du?','Metallica']];
+const EX=[['Waterloo','ABBA','Medlem i bandet: Agnetha ___','Fältskog'],['The Final Countdown','Europe','Fyll i titeln: ”The Final ___”','Countdown'],['Wake Me Up','Avicii','Vad heter artisten egentligen i efternamn?','Bergling'],['Take On Me','a-ha','Vilket land kommer bandet från?','Norge'],['Everlong','Foo Fighters','I vilket annat band har Dave Grohl varit med?','Nirvana'],['Bohemian Rhapsody','Queen','Medlem som var med och skrev låten: Freddie ___','Mercury'],['Sommartider','Gyllene Tider','I vilken stad bildades bandet?','Halmstad'],['Jolene','Dolly Parton','Vad heter artisten i efternamn?','Parton']],EXEGNA=[['Vad hette {Ns} första husdjur?','Tussan'],['Vilken är {Ns} favoriträtt?','Lasagne'],['Vad är {N} rädd för?','Spindlar']];
 // egna: frågor utan låt. m är den färdiga frågan som den bygger på, tom när värden har skrivit den själv.
-const tomt=()=>({namn:'',hem:'',tj:'sp',titlar:false,vy:'svar',seed:1,lat:[],los:{},egna:[],ex:false,till:'fodelsedag',vem:'',vem2:'',alder:'',auto:'',flik:'lat',mall:'',under:'',foto:'',fp:[50,40,0],format:'a4',facit:true,latlista:true,kod:false});
-let st={...tomt(),ex:true,namn:'50-årsfesten',hem:'FEMTIO',lat:EX.map(([t,a,q,s])=>({t,a,sp:'',yt:'',lank:'',fr:[{q,s}]}))},R=[],A=[],IX=[],AIX=new Map(),val=null,kr=null,plats=[],akt=null,rikt=0,undo=null,redig=null,fler=0;
+const tomt=()=>({namn:'',hem:'',tj:'sp',titlar:false,vy:'svar',seed:1,lat:[],los:{},egna:[],till:'fodelsedag',vem:'',vem2:'',alder:'',auto:'',flik:'lat',mall:'',under:'',foto:'',fp:[50,40,0],format:'a4',facit:true,latlista:true,kod:false});
+// sidan börjar alltid med något ifyllt, så att man ser hur det fungerar. x märker det som hör till exemplet.
+const exempel=()=>({...tomt(),namn:'Anna 50 år',auto:'Anna 50 år',vem:'Anna',alder:'50',hem:'FEMTIO',egna:EXEGNA.map(([m,s])=>({q:Person.text(m,'Anna'),s,m,x:1})),lat:EX.map(([t,a,q,s])=>({t,a,sp:'',yt:'',lank:'',fr:[{q,s,x:1}]}))});
+let st=exempel(),R=[],A=[],IX=[],AIX=new Map(),val=null,kr=null,plats=[],akt=null,rikt=0,undo=null,redig=null,fler=0;
 const spara=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const lasin=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.lat)&&!forstaEx(x))return gammal(x)}catch{}return null},
-  // hemsidans allra första exempel, orört: visa det nya i stället
-  forstaEx=x=>x.ex&&x.namn==='Anna 50 år'&&!x.foto&&[...x.egna.map(f=>f.s),...x.lat.map(l=>l.t)].join()==='Sundsvall,Tussan,Glasskiosken,Volvo,Lasagne,Spindlar,Nycklarna,Waterloo,The Final Countdown,Wake Me Up,Sommartider,Jolene,Take On Me',gammal=x=>({...tomt(),...(x.flik?{}:{flik:'lat'}),...x});
+  // tomt, eller ett tidigare exempel som ingen har ändrat: visa exemplet i stället
+  forstaEx=x=>{const F=[...(x.egna||[]),...x.lat.flatMap(l=>l.fr)].map(f=>f.s).join();return!F&&!x.vem&&!x.foto||F==='Sundsvall,Tussan,Glasskiosken,Volvo,Lasagne,Spindlar,Nycklarna,Fältskog,Countdown,Bergling,Halmstad,Parton,Norge'&&x.namn==='Anna 50 år'||F==='Fältskog,Countdown,Bergling,Norge,Nirvana,Mercury,Loreen,Parton,Halmstad,Metallica'&&x.namn==='50-årsfesten'},gammal=x=>({...tomt(),...(x.flik?{}:{flik:'lat'}),...x});
 const rut=Motor.rut,allaFr=()=>[...st.egna,...st.lat.flatMap(l=>l.fr)],uniq=()=>new Set(allaFr().map(f=>rut(f.s)));
 const duger=(s,gammalt)=>{const r=rut(s);return r.length<2?'Svaret behöver minst två bokstäver.':r.length>18?'Svaret är för långt, högst 18 bokstäver.':r!==gammalt&&uniq().has(r)?`${r} finns redan i krysset. Välj ett annat svar.`:''};
 const samma=(l,v)=>norm(l.t)===norm(v.t)&&norm(l.a)===norm(v.a);
@@ -76,9 +78,9 @@ let etik=[],allaEgna=false,tidE=0;
 // namnet på krysset och mallen följer med tillfället tills värden själv väljer något annat
 function auto(){const t=till(),tom=!st.vem.trim(),a=tom&&t.id!=='jul'||t.tva&&!st.vem2.trim()?'':t.titel(vemA(),vemB(),st.alder,tom);if(!st.namn.trim()||st.namn===st.auto){st.namn=st.auto=a;$('namn').value=a}}
 const andraForm=f=>{const q=el('input',{id:'rq',value:f.q}),s=el('input',{id:'rs',value:f.s});q.setAttribute('aria-label','Fråga');s.setAttribute('aria-label','Svar');
-  return el('form',{className:'egen',onsubmit:e=>{e.preventDefault();if(!q.value.trim())return sag('Skriv en fråga.');const fel=duger(s.value,rut(f.s));if(fel)return sag(fel);f.q=q.value.trim();f.s=s.value.trim();redig=null;andrat();sag('Ändrat.')}},q,s,el('button',{},'Spara'))};
+  return el('form',{className:'egen',onsubmit:e=>{e.preventDefault();if(!q.value.trim())return sag('Skriv en fråga.');const fel=duger(s.value,rut(f.s));if(fel)return sag(fel);f.q=q.value.trim();f.s=s.value.trim();delete f.x;redig=null;andrat();sag('Ändrat.')}},q,s,el('button',{},'Spara'))};
 function sattSvar(m,s){const i=st.egna.findIndex(f=>f.m===m),f=st.egna[i];if(!s){if(f){st.egna.splice(i,1);andrat()}return''}
-  const fel=duger(s,f&&rut(f.s));if(fel)return fel;if(f){if(f.s===s)return'';f.s=s}else st.egna.push({q:fyllI(m),s,m});andrat();return''}
+  const fel=duger(s,f&&rut(f.s));if(fel)return fel;if(f){if(f.s===s)return'';f.s=s;delete f.x}else st.egna.push({q:fyllI(m),s,m});andrat();return''}
 function ritaEgna(){const t=till();etik=[];$('till').replaceChildren(...Person.TILL.map(x=>el('button',{type:'button','aria-pressed':x===t,onclick:()=>{st.till=x.id;allaEgna=false;omEgna();auto();ritaEgna();andrat()}},x.namn)));
   $('vemt').textContent=t.vem;$('vem').value=st.vem;$('vem2').value=st.vem2;$('alder').value=st.alder;$('vem').placeholder=t.tva?'Förnamn':'T.ex. Anna';$('vem2').hidden=!t.tva;$('aldt').hidden=!t.alder;
   const alla=t.G.flatMap(g=>g[1]),har=m=>st.egna.find(f=>f.m===m);let n=0,gomda=0;const syns=m=>allaEgna||n++<10||!!har(m)||!++gomda;
@@ -89,11 +91,13 @@ function ritaEgna(){const t=till();etik=[];$('till').replaceChildren(...Person.T
 // frågor som värden skrivit själv, och ifyllda frågor från ett annat tillfälle
 function ritaFritt(){const F=new Set(till().G.flatMap(g=>g[1].map(x=>x[0])));$('fritt').replaceChildren(...st.egna.flatMap((f,i)=>f.m&&F.has(f.m)?[]:[el('li',{},redig==='e'+i?andraForm(f):el('div',{className:'q'},el('span',{},f.q+' ',el('b',{},f.s)),el('span',{},el('button',{type:'button',className:'t',onclick:()=>{redig='e'+i;ritaFritt();$('rs').focus()}},'Ändra'),el('button',{type:'button',className:'x','aria-label':'Ta bort '+f.q,onclick:()=>{undo=JSON.stringify(st);redig=null;st.egna.splice(i,1);andrat();sag('Frågan togs bort.',1)}},'×'))))]))}
 function omEgna(){for(const f of st.egna)if(f.m)f.q=fyllI(f.m)}
-function ritaFlik(){$('ex').hidden=!st.ex;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.flik));$('delE').hidden=st.flik!=='egna';$('delL').hidden=st.flik!=='lat';$('nE').textContent=st.egna.length?` (${st.egna.length})`:'';$('nL').textContent=st.lat.length?` (${st.lat.length})`:''}
+function ritaFlik(){$('ex').hidden=!allaFr().some(f=>f.x);document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.flik));$('delE').hidden=st.flik!=='egna';$('delL').hidden=st.flik!=='lat';$('nE').textContent=st.egna.length?` (${st.egna.length})`:'';$('nL').textContent=st.lat.length?` (${st.lat.length})`:''}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.flik=b.dataset.f;sag('');ritaFlik();spara()});
 for(const i of['vem','vem2','alder'])$(i).oninput=()=>{st[i]=i==='alder'?$(i).value.replace(/\D/g,'').slice(0,3):$(i).value;omEgna();auto();for(const[e,m]of etik)e.textContent=fyllI(m);clearTimeout(tidE);tidE=setTimeout(()=>andrat(),250)};
 $('nyE').onsubmit=e=>{e.preventDefault();const q=$('nq').value.trim(),s=$('ns').value.trim();if(!q||!s)return sag('Fyll i både fråga och svar.');const fel=duger(s);if(fel)return sag(fel);st.egna.push({q,s,m:''});$('nq').value=$('ns').value='';andrat();sag(`${rut(s)} är med i krysset.`);$('nq').focus()};
-$('ex').querySelector('button').onclick=()=>$('om').click();
+// tar bort exemplet men behåller det som värden själv har lagt till
+$('ex').querySelector('button').onclick=()=>{undo=JSON.stringify(st);st.egna=st.egna.filter(f=>!f.x);for(const l of st.lat)l.fr=l.fr.filter(f=>!f.x);st.lat=st.lat.filter(l=>l.fr.length);if(st.hem==='FEMTIO')st.hem='';if(st.vem==='Anna'&&!st.egna.length)st.vem=st.alder='';if(st.namn==='Anna 50 år'&&!st.vem)st.namn=st.auto='';
+  val=null;allaEgna=false;ritaVal();fyll();const e=st.flik==='egna';sag(allaFr().length?'Exemplet är borta. Det du har lagt till är kvar.':e?'Exemplet är borta. Skriv vem krysset ska handla om.':'Exemplet är borta. Sök efter din första låt.',1);$(e?'vem':'sok').focus()};
 $('visaK').onclick=()=>$('kryss').scrollIntoView();
 
 /* ---------- låtlistan ---------- */
@@ -121,10 +125,10 @@ function lagg(L){kr=Motor.fran(L,[...uniq()],st.hem);st.v=2;
 const nycklar=p=>[...p.w].map((_,i)=>(p.x+(p.d?0:i))+','+(p.y+(p.d?i:0)));
 const ledtext=p=>{const{l,i,f}=p,n=Motor.langd(f.s);let u=st.titlar||!l?f.q:`Låt ${i+1}. ${f.q}`;if(st.titlar&&l){const v=[rut(l.t).includes(p.w)?'':l.t,rut(l.a).includes(p.w)?'':l.a].filter(Boolean).join(', ');if(v)u+=` (${v})`}return u+(n?` [${n}]`:'')};
 function ritaKryss(){const o=$('rutnat'),los=st.vy==='los',svar=st.vy==='svar';document.querySelectorAll('[data-v].x,.flik [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.vy));
-  $('ratta').hidden=$('rensa').hidden=!los;$('nytt').hidden=los;$('tips').hidden=los||!st.lat.length;$('titl').hidden=!st.lat.length;if(los)stangByten();$('fragor').dataset.v=st.vy;
+  $('ratta').hidden=$('rensa').hidden=!los;$('nytt').hidden=los||!kr;$('tips').hidden=los||!st.lat.length;$('titl').hidden=!st.lat.length;if(los)stangByten();$('fragor').dataset.v=st.vy;
   $('varn').textContent=kr?.kvar.length?`Får inte plats: ${kr.kvar.join(', ')}. Tryck på ”Lägg om krysset”, eller byt till ett svar som delar fler bokstäver med de andra.`:'';
   $('matt').textContent=kr?`${kr.L.length} svar, ${kr.antal} rutor och ${kr.kors} korsningar.${letar?' Letar efter fler korsningar …':''}`:'';
-  ritaGast();ritaUt();if(!kr){o.style.cssText='';o.replaceChildren(el('p',{style:'padding:24px 0'},'Krysset ritas här när du har fyllt i din första fråga.'));$('hrad').replaceChildren();$('fragor').replaceChildren();return}
+  ritaGast();ritaUt();if(!kr){o.style.cssText='';o.replaceChildren(el('p',{style:'padding:24px 0'},'Krysset ritas här när du har fyllt i din första fråga. ',el('button',{type:'button',className:'t',style:'padding:0',onclick:borjaOm},'Visa ett exempel')));$('hrad').replaceChildren();$('fragor').replaceChildren();return}
   const B=[];for(let y=0;y<kr.H;y++)for(let x=0;x<kr.W;x++){const k=x+','+y,q=kr.celler[k];if(!q){B.push(el('span'));continue}const h=kr.hem.ut.indexOf(k),c=el('div',{className:'c'+(h>=0?' h':'')});c.dataset.k=k;
     if(q.nr)c.append(el('span',{className:'n'},q.nr));if(svar)c.append(q.b);if(los){const i=el('input',{maxLength:2,value:st.los[k]||'',autocomplete:'off',spellcheck:false});i.setAttribute('autocapitalize','characters');i.setAttribute('aria-label',`Ruta ${x+1}, rad ${y+1}`);i.dataset.k=k;c.append(i)}if(h>=0)c.append(el('span',{className:'s'},h+1));B.push(c)}
   o.replaceChildren(...B);o.insertAdjacentHTML('beforeend',linjer());storlek();ritaHrad();
@@ -254,7 +258,8 @@ $('namn').oninput=()=>{st.namn=$('namn').value;spara();ritaGast();ritaUt()};
 $('hem').oninput=()=>{st.hem=$('hem').value;clearTimeout(tid);tid=setTimeout(()=>{rakna();ritaKryss();ritaHem();spara()},200)};
 $('titlar').onchange=()=>{st.titlar=$('titlar').checked;ritaKryss();spara()};
 $('nytt').onclick=()=>{st.seed++;rakna(true);ritaKryss();ritaHem();spara()};
-$('om').onclick=()=>{undo=JSON.stringify(st);st={...tomt(),tj:st.tj,till:st.till,flik:st.flik,format:st.format};val=null;allaEgna=false;ritaVal();fyll();const e=st.flik==='egna';sag(e?'Tomt och klart. Skriv vem krysset ska handla om.':'Tomt och klart. Sök efter din första låt.',1);$(e?'vem':'sok').focus()};
+const borjaOm=()=>{undo=JSON.stringify(st);st={...exempel(),tj:st.tj,flik:st.flik,format:st.format};val=null;allaEgna=false;ritaVal();fyll();sag('Nu visas exemplet igen.',1)};
+$('om').onclick=()=>{borjaOm();$('bygg').scrollIntoView({block:'nearest'})};
 document.querySelectorAll('.flik [data-v]').forEach(b=>b.onclick=()=>{klarNu();st.vy=b.dataset.v;akt=null;$('varn').style.background='';ritaKryss();spara()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tj=b.dataset.t;ritaQr();spara()});
 const ro=new ResizeObserver(storlek);ro.observe($('yta'));
