@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Musikkryss</title>
+<meta name="claude:search" content="Gör ett eget korsord till festen: fyll i svar på färdiga frågor om en person eller ett brudpar, eller sök låtar och välj frågor. Sidan lägger krysset, gömmer ett hemligt ord och gör QR-koder som öppnar låtarna. Sju mallar för utskrift med foto, och gästerna kan lösa det i mobilen. Gul och blå sida med vita kort. Kallas även festkorsord, låtkryss eller korsordsgenerator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gör ett eget korsord till festen, gratis. Frågor om födelsedagsbarnet eller brudparet, och låtar som startar med en QR-kod. Skriv ut det eller låt gästerna lösa det i mobilen.">
+<meta name="theme-color" content="#ffcf33"><link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css"></head><body>
+<header><b class="logo">Musikkryss</b><label class="vh" for="namn">Kryssets namn</label><input id="namn" maxlength="60" placeholder="Kryssets namn"><button id="om" class="l" type="button">Börja om</button><button id="pdf" type="button">Spara som PDF</button></header>
+<main>
+<section class="kort" id="bygg"><h1>Vad ska krysset handla om?</h1>
+<div class="flik stor" role="group" aria-label="Sorts frågor"><button type="button" data-f="egna">En person<span id="nE"></span></button><button type="button" data-f="lat">Låtar<span id="nL"></span></button></div>
+<p id="ex" hidden>Det här är ett exempel. <button type="button" class="t">Gör ett eget kryss</button></p>
+<div id="delE"><div id="till" role="group" aria-label="Tillfälle"></div>
+<div id="vemrad"><label for="vem" id="vemt">Vem fyller år?</label><input id="vem" maxlength="30" autocomplete="off"><input id="vem2" maxlength="30" autocomplete="off" placeholder="Förnamn" aria-label="Den andra personens namn" hidden><label id="aldt">Fyller <input id="alder" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="50"></label></div>
+<p class="tip">Fyll i de svar du kan och hoppa över resten. Allt du fyller i hamnar direkt i krysset. Vill du ha musik också? Lägg till låtar i den andra fliken.</p>
+<div id="fardiga"></div>
+<h2>Egna frågor</h2><form class="egen" id="nyE"><input id="nq" placeholder="Skriv en fråga" aria-label="Egen fråga" autocomplete="off"><input id="ns" placeholder="Svar" aria-label="Svar på egen fråga" autocomplete="off"><button>Lägg till</button></form><ol id="fritt"></ol>
+<button type="button" id="visaK" class="l">Visa krysset</button></div>
+<div id="delL" hidden>
+<label class="vh" for="sok">Sök låt eller artist</label><input id="sok" type="search" autocomplete="off" spellcheck="false" placeholder="Låt eller artist, t.ex. sommartider">
+<div id="traff"></div><div id="valj" hidden></div>
+<h2 id="lh">Låtarna i krysset</h2><ol id="lista"></ol></div></section>
+<section class="kort" id="kryss"><div class="rad"><h2>Krysset</h2><div class="flik" role="group" aria-label="Visning"><button type="button" data-v="svar">Med svar</button><button type="button" data-v="tom">Tomt</button><button type="button" data-v="los">Lös det</button></div></div>
+<div id="varn"></div><p id="matt"></p><div id="yta"><div id="rutnat"></div></div><div id="hrad"></div>
+<div class="rad verk"><button id="nytt" class="l" type="button">Lägg om krysset</button><button id="tips" class="l" type="button">Föreslå byten</button><button id="ratta" class="l" type="button">Rätta</button><button id="rensa" class="l" type="button">Töm rutorna</button></div>
+<div id="byten" hidden></div>
+<label for="hem">Hemligt ord <span>(valfritt)</span></label><input id="hem" maxlength="24" autocomplete="off" spellcheck="false" placeholder="T.ex. FEMTIO eller GRATTIS">
+<div id="hinfo"></div>
+<label class="chk" id="titl"><input id="titlar" type="checkbox"> Skriv ut låtens namn vid frågan, för den som löser utan musik</label>
+<div id="fragor"></div></section>
+</main>
+<section id="utskrift"><div class="kort"><div id="fram"><div id="blad"></div><div class="flik" id="sidor" role="group" aria-label="Sida"></div></div>
+<div id="stall"><h2>Välj en mall</h2><div id="mallar"></div>
+<label for="under">Text under rubriken</label><input id="under" maxlength="90" autocomplete="off">
+<div class="rad"><button type="button" id="fvalj" class="l">Lägg till foto</button><button type="button" id="fbort" class="t" hidden>Ta bort fotot</button><input type="file" id="fil" accept="image/*" hidden></div>
+<div id="fval" hidden><label>Sidled <input type="range" id="fx" min="0" max="100"></label><label>Höjdled <input type="range" id="fy" min="0" max="100"></label><label>Zoom <input type="range" id="fz" min="0" max="100"></label></div>
+<div class="rad"><b>Papper</b><div class="flik" role="group" aria-label="Pappersstorlek"><button type="button" data-p="a4">A4</button><button type="button" data-p="a3">A3, affisch</button></div></div>
+<label class="chk"><input id="facit" type="checkbox"> Ta med ett facit</label><label class="chk" id="latl"><input id="latlista" type="checkbox"> Ta med värdens låtlista med QR-koder</label><label class="chk" id="kodl"><input id="kod" type="checkbox"> Skriv ut gästernas kod på bladet, så att det också går att lösa i mobilen</label>
+<div class="rad"><button id="pdf2" type="button">Spara som PDF</button></div></div></div></section>
+<section id="gast"><div class="kort"><div><h2>Låt gästerna lösa i mobilen</h2>
+<p id="gtext">Visa koden på en skärm eller skicka länken. Varje gäst får krysset i sin egen mobil, och du spelar låtarna i ordning. Svaren visas inte för gästerna. Ändrar du krysset blir det en ny kod.</p>
+<div class="rad"><button type="button" id="gstor">Visa koden stort</button><button type="button" id="gkop" class="l">Kopiera länken</button><button type="button" id="gprov" class="l">Prova som gäst</button></div><p id="gmsg" role="status"></p></div><div id="gkod"></div></div></section>
+<dialog id="stor" aria-label="Kod till gästerna"><h2 id="snamn"></h2><div id="skod"></div><p>Skanna koden med mobilkameran och lös krysset</p><button type="button" class="l">Stäng</button></dialog>
+<dialog id="prov" aria-label="Så här ser gästerna krysset"><iframe title="Gästernas kryss"></iframe><button type="button">Stäng</button></dialog>
+<div id="msg" role="status"></div>
+<section id="qr"><div class="in"><div id="qdel"><div class="rad"><div><h2>QR-koder till låtarna</h2><p>För dig som är värd. Skanna med mobilkameran, så öppnas låten. Börjar den inte spela av sig själv trycker du på play.</p></div><div class="flik" role="group" aria-label="Musiktjänst"><button type="button" data-t="sp">Spotify</button><button type="button" data-t="yt">YouTube</button></div></div><p id="qinfo"></p><ol id="koder"></ol></div>
+<p class="fot">Uppgifterna om låtar och artister kommer från Wikidata. Låtlistan och låtlänkarna kommer också från MusicBrainz och ListenBrainz. Förslag märkta med ✓ är kontrollerade mot två källor eller gäller själva titeln. Läs igenom de andra innan festen. Krysset och fotot sparas bara i din egen webbläsare, och gästernas svar i deras.</p>
+<p class="fot">Musikkryss är till för privata fester och har inget samband med Spotify eller YouTube. Koderna är vanliga länkar till låtarna. Ingen musik ligger på sidan.</p></div></section>
+<script src="qrcode.js"></script><script src="motor.js"></script><script src="kod.js"></script><script src="fragor.js"></script><script src="byten.js"></script><script src="person.js"></script><script src="mall.js"></script><script src="app.js"></script></body></html>

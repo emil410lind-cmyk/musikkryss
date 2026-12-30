@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Lös musikkrysset</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffcf33">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="gast.css"></head><body>
+<header><h1 id="namn">Musikkryss</h1><button id="ratta" type="button" hidden>Rätta</button></header>
+<main id="spel" hidden>
+<section class="kort" id="kryss"><div id="varn" role="status"></div><div id="yta"><div id="rutnat"></div></div><div id="hrad"></div></section>
+<section class="kort"><h2>Frågorna</h2><p id="hjalp">Lyssna på låten, tryck på en fråga och skriv svaret.</p><div id="fragor"></div></section>
+</main>
+<div id="fel" class="kort" hidden><h2>Krysset går inte att öppna</h2><p>Länken verkar vara avklippt. Skanna koden igen, eller be värden skicka länken på nytt.</p></div>
+<p class="egetkryss"><a href="index.html">Gör ett eget musikkryss</a></p>
+<div id="tang" hidden><div class="led"><button type="button" id="fore" aria-label="Föregående fråga">‹</button><p id="nu"></p><button type="button" id="nasta" aria-label="Nästa fråga">›</button></div><div id="knappar"></div></div>
+<script src="kod.js"></script><script src="gast.js"></script></body></html>
