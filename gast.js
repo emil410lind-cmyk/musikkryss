@@ -16,7 +16,7 @@ if(!K)$('fel').hidden=false;else{
   for(const p of K.ord){p.k=nyckel(p);for(const k of p.k)(C[k]??={o:[]}).o.push(p)}
   for(const p of[...K.ord].sort((a,b)=>a.y-b.y||a.x-b.x)){const c=C[p.x+','+p.y];p.nr=c.nr??=++n}
   const W=Math.max(...K.ord.map(p=>p.x+(p.d?1:p.n))),H=Math.max(...K.ord.map(p=>p.y+(p.d?p.n:1)));
-  const ORD=[...K.ord].sort((a,b)=>a.lat-b.lat||a.d-b.d||a.nr-b.nr),hem=K.hem.filter(Boolean).map(h=>typeof h==='string'?h:h.x+','+h.y);
+  const ORD=[...K.ord].sort((a,b)=>(a.lat||999)-(b.lat||999)||a.d-b.d||a.nr-b.nr),hem=K.hem.filter(Boolean).map(h=>typeof h==='string'?h:h.x+','+h.y);
   const skrivet=p=>p.k.map(k=>st.b[k]||'').join(''),full=p=>p.k.every(k=>st.b[k]),ratt=p=>full(p)&&Kod.ratt(p,skrivet(p),K.salt),vad=p=>p.nr+(p.d?' lodrätt':' vågrätt');
   let akt=null,ruta=null;
 

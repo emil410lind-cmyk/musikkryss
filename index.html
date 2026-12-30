@@ -1,24 +1,25 @@
 <!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Musikkryss</title>
-<meta name="claude:search" content="Gör ett eget korsord till festen: fyll i svar på färdiga frågor om en person eller ett brudpar, eller sök låtar och välj frågor. Sidan lägger krysset, gömmer ett hemligt ord och gör QR-koder som öppnar låtarna. Sju mallar för utskrift med foto, och gästerna kan lösa det i mobilen. Gul och blå sida med vita kort. Kallas även festkorsord, låtkryss eller korsordsgenerator.">
+<meta name="claude:search" content="Gör ett eget musikkorsord till festen: sök låtar och välj frågor, och lägg till färdiga frågor om en person eller ett brudpar. Sidan lägger krysset, gömmer ett hemligt ord och gör QR-koder som öppnar låtarna. Sju mallar för utskrift med foto, och gästerna kan lösa det i mobilen. Gul och blå sida med vita kort. Kallas även festkorsord, låtkryss eller korsordsgenerator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Gör ett eget korsord till festen, gratis. Frågor om födelsedagsbarnet eller brudparet, och låtar som startar med en QR-kod. Skriv ut det eller låt gästerna lösa det i mobilen.">
+<meta name="description" content="Gör ett eget musikkryss till festen, gratis. Välj låtar som startar med en QR-kod och lägg till frågor om födelsedagsbarnet eller brudparet. Skriv ut det eller låt gästerna lösa det i mobilen.">
 <meta name="theme-color" content="#ffcf33"><link rel="icon" href="ikon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css"></head><body>
 <header><b class="logo">Musikkryss</b><label class="vh" for="namn">Kryssets namn</label><input id="namn" maxlength="60" placeholder="Kryssets namn"><button id="om" class="l" type="button">Börja om</button><button id="pdf" type="button">Spara som PDF</button></header>
 <main>
-<section class="kort" id="bygg"><h1>Vad ska krysset handla om?</h1>
-<div class="flik stor" role="group" aria-label="Sorts frågor"><button type="button" data-f="egna">En person<span id="nE"></span></button><button type="button" data-f="lat">Låtar<span id="nL"></span></button></div>
+<section class="kort" id="bygg"><h1>Välj låtar och frågor</h1>
+<div class="flik stor" role="group" aria-label="Sorts frågor"><button type="button" data-f="lat">Låtar<span id="nL"></span></button><button type="button" data-f="egna">En person<span id="nE"></span></button></div>
 <p id="ex" hidden>Det här är ett exempel. <button type="button" class="t">Gör ett eget kryss</button></p>
 <div id="delE"><div id="till" role="group" aria-label="Tillfälle"></div>
 <div id="vemrad"><label for="vem" id="vemt">Vem fyller år?</label><input id="vem" maxlength="30" autocomplete="off"><input id="vem2" maxlength="30" autocomplete="off" placeholder="Förnamn" aria-label="Den andra personens namn" hidden><label id="aldt">Fyller <input id="alder" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="50"></label></div>
-<p class="tip">Fyll i de svar du kan och hoppa över resten. Allt du fyller i hamnar direkt i krysset. Vill du ha musik också? Lägg till låtar i den andra fliken.</p>
+<p class="tip">Fyll i de svar du kan och hoppa över resten. Svaren hamnar i samma kryss som låtarna.</p>
 <div id="fardiga"></div>
 <h2>Egna frågor</h2><form class="egen" id="nyE"><input id="nq" placeholder="Skriv en fråga" aria-label="Egen fråga" autocomplete="off"><input id="ns" placeholder="Svar" aria-label="Svar på egen fråga" autocomplete="off"><button>Lägg till</button></form><ol id="fritt"></ol>
 <button type="button" id="visaK" class="l">Visa krysset</button></div>
 <div id="delL" hidden>
 <label class="vh" for="sok">Sök låt eller artist</label><input id="sok" type="search" autocomplete="off" spellcheck="false" placeholder="Låt eller artist, t.ex. sommartider">
 <div id="traff"></div><div id="valj" hidden></div>
-<h2 id="lh">Låtarna i krysset</h2><ol id="lista"></ol></div></section>
+<h2 id="lh">Låtarna i krysset</h2><ol id="lista"></ol>
+<p class="tip">Ska krysset också handla om födelsedagsbarnet eller brudparet? Det finns färdiga frågor under En person.</p></div></section>
 <section class="kort" id="kryss"><div class="rad"><h2>Krysset</h2><div class="flik" role="group" aria-label="Visning"><button type="button" data-v="svar">Med svar</button><button type="button" data-v="tom">Tomt</button><button type="button" data-v="los">Lös det</button></div></div>
 <div id="varn"></div><p id="matt"></p><div id="yta"><div id="rutnat"></div></div><div id="hrad"></div>
 <div class="rad verk"><button id="nytt" class="l" type="button">Lägg om krysset</button><button id="tips" class="l" type="button">Föreslå byten</button><button id="ratta" class="l" type="button">Rätta</button><button id="rensa" class="l" type="button">Töm rutorna</button></div>

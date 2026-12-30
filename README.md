@@ -1,9 +1,9 @@
 # Musikkryss
 
-Gör ett eget korsord till festen, gratis och direkt i webbläsaren.
+Gör ett eget musikkorsord till festen, gratis och direkt i webbläsaren: https://emil410lind-cmyk.github.io/musikkryss/
 
-- **Frågor om en person eller ett par.** Färdiga frågor för födelsedag, barnkalas, bröllop, möhippa och svensexa, student och jul. Fyll i svaren, hoppa över resten och skriv egna frågor.
 - **Låtar.** Sök bland knappt 500 000 låtar och välj frågor. Varje låt får en QR-kod som öppnar den i Spotify eller på YouTube.
+- **Frågor om en person eller ett par.** Färdiga frågor för födelsedag, barnkalas, bröllop, möhippa och svensexa, student och jul. Fyll i svaren, hoppa över resten och skriv egna frågor.
 - **Hemligt ord** som göms i krysset.
 - **Sju mallar för utskrift**, i A4 eller A3, med eget foto, facit och värdens låtlista.
 - **Gästerna kan lösa krysset i mobilen** genom att skanna en kod. Hela krysset ligger i länken, utan svaren.
